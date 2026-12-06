@@ -30,7 +30,7 @@ p <- bib |>
         panel.background = element_blank(), 
         panel.grid.major = element_line(color = "grey60", linetype = "dashed"),
         panel.grid.minor = element_line(color = "grey80", linetype = "dashed")) +
-  guides(fill = guide_legend(nrow = 1)) +
+  guides(fill = guide_legend(nrow = 2)) +
   labs(x = "Year of Publication", y = "Number of Publications", 
        title = "Entries in the Miletus Bibliography Database")
 
