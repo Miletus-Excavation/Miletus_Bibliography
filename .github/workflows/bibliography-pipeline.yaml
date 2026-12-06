@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       refresh:
-        description: "Refresh all bibliography files on this run"
+        description: "Download the bibliography on this run"
         required: false
         default: false
         type: boolean
