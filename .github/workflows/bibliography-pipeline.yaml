@@ -158,6 +158,9 @@ jobs:
           name: data
           path: out/data
 
+      - name: Create Figures
+        run: Rscript -e 'source("R/figures.R", echo = TRUE)'
+
       - name: Upload Figures
         uses: actions/upload-artifact@v7
         with: 
