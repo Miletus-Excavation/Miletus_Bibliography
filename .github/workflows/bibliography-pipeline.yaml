@@ -8,6 +8,11 @@ on:
         required: false
         default: false
         type: boolean
+      figures:
+        description: "Create new figures on this run"
+        required: false
+        default: false
+        type: boolean
       latex:
         description: "Build PDFs on this run"
         required: false
@@ -126,10 +131,50 @@ jobs:
           path: out/tex/
           overwrite: true
 
+  create-figures:
+    if: github.event_name != 'workflow_dispatch' || inputs.figures == true
+    runs-on: ubuntu-latest
+    needs: get-bibliography
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.6.0'
+
+      - name: Show files
+        shell: bash
+        run: |
+          echo "Contents of here:"
+          ls -R .
+
+      - name: Install Packages / setup renv
+        uses: r-lib/actions/setup-renv@v2
+
+      - name: Download Data
+        uses: actions/download-artifact@v7
+        with:
+          name: data
+          path: out/data
+
+      - name: Create Figures
+        run: Rscript -e 'source("R/figures.R", echo = TRUE)'
+
+      - name: Upload Figures
+        uses: actions/upload-artifact@v7
+        with: 
+          name: figures
+          path: out/figures/
+          retention-days: 180
+          overwrite: true
+
   build-pdfs:
     if: github.event_name != 'workflow_dispatch' || inputs.latex == true
     runs-on: ubuntu-latest
-    needs: get-bibliography
+    needs: [get-bibliography, create-figures]
 
     steps:
       - name: Checkout
@@ -140,6 +185,12 @@ jobs:
         with:
           name: data
           path: out/data
+
+      - name: Download Figures
+        uses: actions/download-artifact@v7
+        with:
+          name: figures
+          path: out/figures
 
       - name: Download TeX files
         uses: actions/download-artifact@v7
@@ -227,6 +278,18 @@ jobs:
           name: data
           path: out/data
 
+      - name: Download Figures
+        uses: actions/download-artifact@v7
+        with:
+          name: figures
+          path: out/figures
+
+      - name: Download HTML Table
+        uses: actions/download-artifact@v7
+        with:
+          name: html
+          path: out/html
+
       - name: Download PDFs
         uses: actions/download-artifact@v7
         with:
@@ -245,7 +308,7 @@ jobs:
         with:
           name: ${{ env.RELEASE_TAG }}
           tag: ${{ env.RELEASE_TAG }}
-          artifacts: "out/data/**,out/pdf/**"
+          artifacts: "out/data/**,out/pdf/**,out/figures/**,/out/html**"
           draft: true
           makeLatest: true
           allowUpdates: true
