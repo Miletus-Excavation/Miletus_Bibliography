@@ -13,14 +13,15 @@ LOG_FILE="out/logs/check_result.log"
 mkdir -p "$OUT_DIR"
 
 {
-    echo "# Hello, this is DataChecker"
+    echo "# Hello!"
     echo
     echo "Once this workflow run is finished, there will be [a new release draft](https://github.com/Miletus-Excavation/Miletus_Bibliography/releases/) waiting for your approval."
     echo "It will only be available publicly after your publish it."
+    echo "You can re-run the workflow manually if you wish to correct some entries first."
     echo 
-    echo "Please check the log file here and update the HTML-Table on the Miletus Homepage:"
+    echo "Please check the log file here and update the HTML-Table and figures on the Miletus Homepage:"
     echo "You can download the table ('html') [from the artifacts of this workflow run](https://github.com/Miletus-Excavation/Miletus_Bibliography/actions/runs/$RUN_ID)."
-    echo
+    echo "You can also download the new figures ('figures') [from the artifacts of this workflow run](https://github.com/Miletus-Excavation/Miletus_Bibliography/actions/runs/$RUN_ID)."
     echo 
     echo "## Data Quality Report for v$(date '+%-m-%Y')"
     echo
@@ -28,7 +29,7 @@ mkdir -p "$OUT_DIR"
     echo 
     echo "-----------------------------------------------------------------------"
     echo
-    echo "Thanks for checking and kolay gelsin!"
+    echo "Thanks & kolay gelsin!"
 } > "$OUT_FILE"
 
 echo "Created $OUT_FILE"

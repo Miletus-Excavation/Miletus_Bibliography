@@ -87,7 +87,6 @@ jobs:
         run: python main.py
       
       - name: Refresh the HTML-table
-        if: steps.mode.outputs.refresh == 'true'
         run: python bibliography_convert.py
 
       - name: Save cache of updated files
@@ -168,7 +167,6 @@ jobs:
         with: 
           name: figures
           path: out/figures/
-          retention-days: 180
           overwrite: true
 
   build-pdfs:
@@ -278,18 +276,6 @@ jobs:
           name: data
           path: out/data
 
-      - name: Download Figures
-        uses: actions/download-artifact@v7
-        with:
-          name: figures
-          path: out/figures
-
-      - name: Download HTML Table
-        uses: actions/download-artifact@v7
-        with:
-          name: html
-          path: out/html
-
       - name: Download PDFs
         uses: actions/download-artifact@v7
         with:
@@ -308,7 +294,7 @@ jobs:
         with:
           name: ${{ env.RELEASE_TAG }}
           tag: ${{ env.RELEASE_TAG }}
-          artifacts: "out/data/**,out/pdf/**,out/figures/**,/out/html**"
+          artifacts: "out/data/**,out/pdf/**"
           draft: true
           makeLatest: true
           allowUpdates: true
