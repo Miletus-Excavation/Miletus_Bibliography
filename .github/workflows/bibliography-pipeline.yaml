@@ -103,7 +103,6 @@ jobs:
         with: 
           name: logs
           path: out/logs/
-          retention-days: 180
           overwrite: true
       
       - name: Upload Data
@@ -111,7 +110,6 @@ jobs:
         with: 
           name: data
           path: out/data/
-          retention-days: 180
           overwrite: true
 
       - name: Upload HTML Table
@@ -119,7 +117,6 @@ jobs:
         with: 
           name: html
           path: out/html/
-          retention-days: 180
           overwrite: true
 
       - name: Upload TeX files
@@ -127,7 +124,6 @@ jobs:
         with: 
           name: tex
           path: out/tex/
-          retention-days: 180
           overwrite: true
 
   build-pdfs:
