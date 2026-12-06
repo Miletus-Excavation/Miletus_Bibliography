@@ -33,7 +33,7 @@ The references in these files are in accordance with the citation guidelines of 
 
 
 # History and Contributors
-The bibliography has been offered as a [PDF version for download](https://doi.org/10.25592/uhhfdm.8678) for many years by [Sabine Huy](https://orcid.org/0000-0001-7401-3662) in the course of her work at the Miletus Archive at the *Ruhr-Universität Bochum* and later the *Universität Hamburg*. With the collaboration of Caitlin Bamford and Silas Munnecke, the list was converted into a [database version](https://www.zotero.org/groups/4475959/milet_bibliography) as of 2022 and has since been maintained by [Lisa Steinmann](https://orcid.org/0000-0002-2215-1243).
+The bibliography has been offered as a [PDF version for download](https://doi.org/10.25592/uhhfdm.8678) for many years by [Sabine Huy](https://orcid.org/0000-0001-7401-3662) in the course of her work at the Miletus Archive at the *Ruhr-Universität Bochum* and later the *Universität Hamburg*. With the collaboration of Caitlin Bamford, Marieke Bohn and Silas Munnecke, the list was converted into a [database version](https://www.zotero.org/groups/4475959/milet_bibliography) as of 2022 and was been maintained by [Lisa Steinmann](https://orcid.org/0000-0002-2215-1243), who is the author of the automated pipeline, until 2024. Since then, [Fabian Sliwka](https://orcid.org/0000-0002-1572-9537) is responsible for editing the bibliography. Individual contributors continue to improve and add entries in the Zotero group.  
 
 
 ## Context
