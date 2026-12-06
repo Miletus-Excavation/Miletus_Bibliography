@@ -63,6 +63,7 @@ class DataChecker:
                     "itemType": item_data.get("itemType", None),
                     "tags": tags,
                     "date": item_data.get("date", None),
+                    "doi": item_data.get("DOI", None),
                     "creators": item_data.get("creators", []),
                     "dateAdded": item_data.get("dateAdded", None),
                     "createdBy": creator_user.get("username", None),
@@ -209,6 +210,32 @@ class DataChecker:
         else:
             self.log("All items have pages. Nice.")
 
+    def find_nonconforming_dois(self):
+        self.log("----------------------------------------------------------\n")
+        pattern = r"^10\.\d{4,9}\/[-._;()\/:aA-zZ0-9]+$"
+        nonc_doi = []
+        for key in self.clean_items:
+            doi = self.clean_items[key]["doi"]
+            if doi == "": 
+                continue
+            if not re.match(pattern, doi):
+                nonc_doi.append(key)
+        
+        if len(nonc_doi) > 0:
+            self.log(
+                f"Found {len(nonc_doi)} items with a DOI in unexpected format:"
+            )
+            self._log_item_info(key, heading=True)
+            for key in nonc_doi:
+                self._log_item_info(key)
+            self.log("\nPlease fix them. DOIs should be added without the 'https://doi.org/'.")
+            self.log("Non-DOI-URLs belong in the URL field.")
+            self.log("Otherwise, links and citations may not be correct.")
+        else:
+            self.log(
+                "All DOIs look correct. Good Job."
+            )
+
     def check_all(self):
         self.find_missing_citation_keys()
         self.find_duplicate_citation_keys()
@@ -216,6 +243,7 @@ class DataChecker:
         self.find_items_without_publication_date()
         self.find_items_without_authors()
         self.find_articles_without_page_ranges()
+        self.find_nonconforming_dois()
 
 
 # Example usage:
@@ -236,3 +264,4 @@ if __name__ == "__main__":
     data_checker.find_items_without_publication_date()
     data_checker.find_items_without_authors()
     data_checker.find_articles_without_page_ranges()
+    data_checker.find_nonconforming_dois()
