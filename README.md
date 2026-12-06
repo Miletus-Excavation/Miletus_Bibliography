@@ -74,6 +74,23 @@ python3 -m src.latex_generator
 
 There are some dependencies, where modules need the output of other modules. This should be clear from the "Example usage" sections. 
 
+## Citation Keys
+Zotero automatically adds citation keys (for use in e.g. LaTeX) to each item. This change was added by Zotero in 2025/2026. However, automatically generated citation keys may be ugly and not nice for people who use the `.bib`-files. Please check once in a while that they all say something like "AuthorYearShortTitle" - the format is not important anymore. But `zotero-item-1234` is not very readable.
+
+The data checker warns if citation keys are missing, and their existence is **essential** for this pipeline. I do not know how they could be missing at all, but suspect that is may happen with older versions of Zotero. 
+
+## Adding new Tags
+The pipeline handles tags flexible, but needs a guideline for their order / system. If you want to add a new tag to the bibliography, several things have to be updated: 
+
+- The tag needs to be added to the file `data/tags/tags_sys.csv`. (One danger there is that this is a semicolon-separated file. If this is ever changed, the delimiter in `src/tag_client.py` will need to be changed. Take great care when editing this file, and follow its current structure. **Never edit this file with Excel. It will most likely not be good.**
+- The tag can be added to Zotero by just typing the new name of the new tag. Look at the existing ones. It should always be `Gruppe`-`Untergruppe_1`-`Untergruppe_2` `DE`), with a space between the numerical groups (if any more than the first exist) and the German label. 
+- The [page on the UHH website](https://www.miletgrabung.uni-hamburg.de/material/bibliographie/bib-tags.html) needs to be updated in all languages. (That does not affect the bibliography pipeline here.)
+
+The two first are a **must**. Otherwise it won't appear in the PDFs. 
+
+## Transliteration
+All items that contain non-latin characters are transliterated (`src/language_services.py`). Turkish and German characters ("ığäüöçşßİĞÄÜÖÇŞ") are always preserved. There is also a custom Turkish sort key in the same module. The current implementation is very aggressive on transliteration.
+
 
 # Tools
 Some of the code has been ported from R to python using Qwen 3 Coder along my mental model of the project. I made this transparent in the commit messages. Generally, all commits / changes are human-made if not stated otherwise. 
