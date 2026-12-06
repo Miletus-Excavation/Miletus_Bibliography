@@ -2,10 +2,11 @@ The Miletus Bibliography aims to provide a complete overview of the publications
 
 The bibliography is edited and managed in a [publicly accessible Zotero group library](https://www.zotero.org/groups/4475959/milet_bibliography). By joining the group, anyone has access to a synchronized version of the bibliography via their Zotero client. For those that prefer other literature management software, the website of the Miletus Excavation offers exports of the bibliography in various formats as downloads, which you can find attached to this release: 
 
-- BibLaTeX
-- BibTeX
-- CSV
-- RIS
+- BibLaTeX (`Milet_Bibliography_BibLaTeX.bib`)
+- BibTeX (`Milet_Bibliography_BibTeX.bib`)
+- CSV (`Milet_Bibliography_CSV.csv`)
+- JSON (`Milet_Bibliography_JSON.json`)
+- RIS (`Milet_Bibliography_RIS.ris`)
 
 A searchable online-version of the bibliography is available on the [homepage of the Miletus Excavation](https://www.miletgrabung.uni-hamburg.de/material/bibliographie.html) as well. 
 
