@@ -45,7 +45,7 @@ The scripts and LaTeX-files were produced during my work for the [Miletus Excava
 Start by setting up the virtual environment with python:
 
 ```python 
-python3 - m venv venv
+python3 -m venv venv
 source venv/bin/activate
 ```
 
@@ -68,8 +68,11 @@ python3 -m src.zotero_client
 python3 -m src.bibliography_client
 python3 -m src.tag_client
 python3 -m src.data_checker
+python3 -m src.figure_builder
 python3 -m src.latex_generator
 ```
+
+There are some dependencies, where modules need the output of other modules. This should be clear from the "Example usage" sections. 
 
 
 # Tools
