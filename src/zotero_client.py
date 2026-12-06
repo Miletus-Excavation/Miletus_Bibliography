@@ -110,6 +110,9 @@ class ZoteroClient:
             print(
                 f"Fetching batch {i+1}/{len(sequences)} (items {start_index}-{min(start_index+batch_size, fetch_limit)})"
             )
+            # TODO For each batch of CSV, the first line with columns names is
+            # appended. I should either strip all but the first one,
+            # or clean up later.
 
             try:
                 response_data = self._fetch_items_batch(
