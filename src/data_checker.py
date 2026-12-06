@@ -96,7 +96,6 @@ class DataChecker:
 
     def find_missing_citation_keys(self):
         self.log("----------------------------------------------------------\n")
-        self.log("Checking for items with missing citationKeys...")
         missing = []
         for key in self.clean_items:
             if not self.clean_items[key]["citationKey"]:
@@ -112,7 +111,6 @@ class DataChecker:
 
     def find_duplicate_citation_keys(self):
         self.log("----------------------------------------------------------\n")
-        self.log("Checking for duplicate citationKeys...")
         counts = {}
         multiple = []
         for key in self.clean_items:
@@ -147,7 +145,6 @@ class DataChecker:
 
     def find_items_without_publication_date(self):
         self.log("----------------------------------------------------------\n")
-        self.log("Checking for items with a malformed publication date / year...")
         pattern = r"^\d{4}$"
         missing_date = []
         for key in self.clean_items:
@@ -172,7 +169,6 @@ class DataChecker:
 
     def find_items_without_authors(self):
         self.log("----------------------------------------------------------\n")
-        self.log("Checking for items without authors...")
         missing_authors = []
         for key in self.clean_items:
             creators = self.clean_items[key]["creators"]
@@ -196,7 +192,7 @@ class DataChecker:
     def find_articles_without_page_ranges(self):
         self.log("----------------------------------------------------------\n")
         section_types = set(["bookSection", "dictionaryEntry", "journalArticle"])
-        self.log(f"Checking for items of itemType {section_types} without page ranges...")
+        self.log(f"These itemTypes are expected to have page ranges: {section_types}")
         missing_pages = []
         for key in self.clean_items:
             is_section = self.clean_items[key]["itemType"] in section_types
