@@ -2,7 +2,7 @@
 
 <!-- badges: start -->
 [![latest release](https://img.shields.io/github/v/release/Miletus-Excavation/Miletus_Bibliography?label=latest%20release)](https://github.com/Miletus-Excavation/Miletus_Bibliography/releases/latest)
-![Status](https://github.com/Miletus-Excavation/Miletus_Bibliography/actions/workflows/bibliography-pipeline.yml/badge.svg)
+[![Miletus Bibliography Pipeline](https://github.com/Miletus-Excavation/Miletus_Bibliography/actions/workflows/bibliography-pipeline.yaml/badge.svg)](https://github.com/Miletus-Excavation/Miletus_Bibliography/actions/workflows/bibliography-pipeline.yaml)
 <!-- badges: end -->
 
 # README
