@@ -256,7 +256,7 @@ jobs:
           gh issue create \
             --title "DataChecker Results for Miletus Bibliography: $RELEASE_TAG" \
             --body-file out/info/issue_body.md \
-            --assignee lsteinmann
+            --assignee FabianSliwka
 
 
   draft-release:
