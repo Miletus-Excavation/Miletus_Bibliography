@@ -1,1 +1,8 @@
-bibtexparser
+bibtexparser==1.4.4
+certifi==2026.6.17
+charset-normalizer==3.4.7
+idna==3.18
+pyparsing==3.3.2
+requests==2.34.2
+Unidecode==1.4.0
+urllib3==2.7.0
